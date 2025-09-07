@@ -1,0 +1,31 @@
+frequency: 100.0
+sensor_timeout: 0.15
+two_d_mode: true
+
+publish_tf: true
+publish_acceleration: false
+
+map_frame: map
+odom_frame: odom
+base_link_frame: base_link
+world_frame: odom
+
+# ---------------- IMU ----------------
+imu0: /imu/data
+# state: [x y z roll pitch yaw  vx vy vz  vroll vpitch vyaw  ax ay az]
+imu0_config: [ false, false, false,
+               true,  true,  true,
+               false, false, false,
+               true,  true,  true,
+               false, false, false ]   # start with no accel; enable later if you really want
+
+imu0_differential: false
+imu0_relative:     false
+imu0_queue_size:   100
+
+# If your IMU linear_acceleration includes gravity, set true. For IMU-only we leave false since we don't use accel.
+imu0_remove_gravitational_acceleration: false
+
+imu0_pose_rejection_threshold:   0.8
+imu0_twist_rejection_threshold:  0.8
+imu0_linear_acceleration_rejection_threshold: 1.0
