@@ -1,4 +1,4 @@
-frequency: 100.0
+frequency: 50.0
 sensor_timeout: 0.15
 two_d_mode: true
 
@@ -10,20 +10,21 @@ odom_frame: odom
 base_link_frame: base_link
 world_frame: odom
 
-# ---------------- IMU ----------------
-imu0: /imu/data
-# state: [x y z roll pitch yaw  vx vy vz  vroll vpitch vyaw  ax ay az]
+# Use the sanitized topic
+imu0: /imu/data_fixed
+
+# State order: [x y z, roll pitch yaw,  vx vy vz,  vroll vpitch vyaw,  ax ay az]
+# Gyro-only: use angular rates; NO orientation; NO linear accel
 imu0_config: [ false, false, false,
-               true,  true,  true,
+               false, false, false,
                false, false, false,
                true,  true,  true,
-               false, false, false ]   # start with no accel; enable later if you really want
+               false, false, false ]
 
+imu0_queue_size: 10
 imu0_differential: false
-imu0_relative:     false
-imu0_queue_size:   100
-
-# If your IMU linear_acceleration includes gravity, set true. For IMU-only we leave false since we don't use accel.
+imu0_relative: false
+imu0_nodelay: true
 imu0_remove_gravitational_acceleration: false
 
 imu0_pose_rejection_threshold:   0.8

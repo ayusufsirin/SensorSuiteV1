@@ -1,25 +1,18 @@
 <launch>
-  <!-- Change these if your topics/frames are different -->
-  <arg name="imu_in"  default="/imu/data_raw"/>
-  <arg name="imu_out" default="/imu/data"/>
-  <arg name="odom_out" default="/odom"/>
+  <!-- Republish IMU with sane header/covariances -->
+  <node pkg="imu2odom" type="imu_sanitize.py" name="imu_sanitize" output="screen">
+    <param name="in"  value="/imu/data"/>         <!-- your current topic -->
+    <param name="out" value="/imu/data_fixed"/>
+    <param name="imu_frame" value="imu_link"/>
+  </node>
 
-  <!-- 1) Orientation filter (raw IMU -> /imu/data) -->
-<!--   <include file="$(find imu2odom)/launch/imu_filter.launch"> -->
-<!--     <arg name="imu_in"  value="$(arg imu_in)"/> -->
-<!--     <arg name="imu_out" value="$(arg imu_out)"/> -->
-<!--   </include> -->
+  <!-- Static transform imu_link -> base_link (edit if IMU is offset/rotated) -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="imu_to_base"
+        args="0 0 0  0 0 0 1  base_link imu_link"/>
 
-  <!-- 2) EKF -->
+  <!-- EKF -->
   <node pkg="robot_localization" type="ekf_localization_node" name="ekf_odom" output="screen">
-    <!-- Use IMU-only EKF config -->
-<!--     <rosparam command="load" file="$(find imu2odom)/config/imu_only.yaml"/> -->
     <rosparam command="load" file="$(find imu2odom)/config/ekf_odom.yaml"/>
-
-    <!-- If you add wheel odom later, switch to:
-    <rosparam command="load" file="$(find imu2odom)/config/ekf_odom_with_wheel.yaml"/>
-    -->
-
-    <remap from="/odometry/filtered" to="$(arg odom_out)"/>
+    <remap from="/odometry/filtered" to="/odom"/>
   </node>
 </launch>

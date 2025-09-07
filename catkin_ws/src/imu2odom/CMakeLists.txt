@@ -11,3 +11,8 @@ catkin_package()
 install(DIRECTORY launch config
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
+
+catkin_install_python(PROGRAMS scripts/imu_sanitize.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
